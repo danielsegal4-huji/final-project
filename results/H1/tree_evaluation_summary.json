@@ -1,0 +1,50 @@
+{
+  "experiment": "H1 second approach: decision-tree & boosted-tree models",
+  "compares_against": "step 1 (logistic regression on move tokens)",
+  "n_games_total": 717135,
+  "n_train": 573708,
+  "n_test": 143427,
+  "white_win_rate": 0.5182399408758462,
+  "majority_baseline_accuracy": 0.51824,
+  "shared_split_from": "artifacts/models/split_indices.npz",
+  "n_grid": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    20,
+    24,
+    30,
+    40,
+    50,
+    60
+  ],
+  "single_tree": {
+    "model": "DecisionTreeClassifier(criterion=entropy, max_depth=12, min_samples_leaf=50, random_state=42)",
+    "best_test_accuracy": 0.52222,
+    "knee_n_within_0.5pct_of_best": 1,
+    "trained": 17,
+    "reused": 0
+  },
+  "boosted": {
+    "model": "HistGradientBoostingClassifier(learning_rate=0.15, max_iter=200, max_depth=None, max_leaf_nodes=31, max_bins=63, l2_regularization=1.0, early_stopping=True, validation_fraction=0.1, n_iter_no_change=10, random_state=42)",
+    "max_boost_features": 1200,
+    "train_subsample_rows": 150000,
+    "train_subsample_note": "boosted model trained on a fixed random subsample of the training rows for tractability; TEST set is the full held-out population, so metrics are exact. See BOOST_TRAIN_SUBSAMPLE in the script.",
+    "input_dtype": "float32",
+    "best_test_accuracy": 0.53375,
+    "knee_n_within_0.5pct_of_best": 50,
+    "trained": 17,
+    "reused": 0
+  },
+  "encoding": "position-aware bag-of-moves (token = ply:move) - SAME as logreg run",
+  "models_dir": "artifacts/models",
+  "elapsed_seconds": 589.0
+}

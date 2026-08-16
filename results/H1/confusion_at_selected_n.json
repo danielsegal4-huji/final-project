@@ -1,0 +1,18 @@
+{
+  "n_moves": 10,
+  "labels": [
+    "White (1)",
+    "Black (0)"
+  ],
+  "matrix": [
+    [
+      56041,
+      18289
+    ],
+    [
+      49589,
+      19508
+    ]
+  ],
+  "note": "rows = true class, cols = predicted class, order [White, Black]"
+}

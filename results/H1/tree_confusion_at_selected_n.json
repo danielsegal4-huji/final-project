@@ -1,0 +1,30 @@
+{
+  "n_moves": 10,
+  "labels": [
+    "White (1)",
+    "Black (0)"
+  ],
+  "note": "rows = true class, cols = predicted class, order [White, Black]",
+  "matrices": {
+    "single_tree": [
+      [
+        74244,
+        86
+      ],
+      [
+        68882,
+        215
+      ]
+    ],
+    "boosted": [
+      [
+        69290,
+        5040
+      ],
+      [
+        63701,
+        5396
+      ]
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "sample_games": 4000,
+  "max_plies": 60,
+  "distinct_fens_needed": 182312,
+  "distinct_fens_found": 31441,
+  "overall_position_coverage": 0.17246,
+  "coverage_plies_1_10": 0.90239,
+  "coverage_plies_1_20": 0.54415,
+  "coverage_plies_1_30": 0.33613,
+  "eval_records_scanned": 394669566,
+  "compressed_bytes_read": 21368367967,
+  "elapsed_seconds": 2507.7,
+  "decision_hint": "If early-ply coverage (plies 1-20) is high (say >60%), the engine-eval approach is viable; if it is low, positions users didn't analyze dominate and we'd need to self-evaluate instead."
+}

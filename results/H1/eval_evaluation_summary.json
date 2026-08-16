@@ -1,0 +1,44 @@
+{
+  "experiment": "H1 third approach: engine-evaluation features",
+  "compares_against": [
+    "step 1 (logistic regression on move tokens)",
+    "step 2 (trees on move tokens)"
+  ],
+  "n_games": 717135,
+  "white_win_rate": 0.5182399408758462,
+  "shared_split_from": "artifacts/models/split_indices.npz",
+  "n_grid": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    12,
+    14
+  ],
+  "majority_baseline_full_pop": 0.51824,
+  "best": {
+    "logreg_impute": [
+      0.53164,
+      12
+    ],
+    "logreg_covered": [
+      0.5336,
+      12
+    ],
+    "boosted_impute": [
+      0.53767,
+      12
+    ],
+    "boosted_covered": [
+      0.5353,
+      14
+    ]
+  },
+  "feature": "per-ply White-perspective centipawn eval sequence (first N plies)",
+  "models_dir": "artifacts/models",
+  "elapsed_seconds": 3882.0
+}
