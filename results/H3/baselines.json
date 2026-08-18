@@ -1,0 +1,64 @@
+{
+  "n_plies": 10,
+  "n_fit": 471535,
+  "n_holdout": 202316,
+  "note": "B3 is H1's own holdout number on its 717,135-game population and a different split; every other row is this pipeline's holdout.",
+  "results": [
+    {
+      "model": "B1: majority class (always White)",
+      "n_holdout": 202316,
+      "accuracy": 0.5152138239190178,
+      "auc": 0.5,
+      "source": ""
+    },
+    {
+      "model": "B2: rating gap only",
+      "n_holdout": 202316,
+      "accuracy": 0.525717194883252,
+      "auc": 0.5323783332880518,
+      "source": ""
+    },
+    {
+      "model": "B3: H1 move tokens at N=10",
+      "n_holdout": 143427,
+      "accuracy": 0.52674,
+      "auc": 0.5319,
+      "source": "/Users/tomersmacbookair/needle/results/H1/metrics_by_n.csv"
+    },
+    {
+      "model": "B4: White base rate per speed",
+      "n_holdout": 202316,
+      "accuracy": 0.5152138239190178,
+      "auc": 0.502220714486239,
+      "source": ""
+    },
+    {
+      "model": "H3: burn_diff alone",
+      "n_holdout": 202316,
+      "accuracy": 0.5312036615986871,
+      "auc": 0.5407255123811777,
+      "source": ""
+    },
+    {
+      "model": "H3: burn_diff + speed + band",
+      "n_holdout": 202316,
+      "accuracy": 0.5318116214239111,
+      "auc": 0.5413061715225119,
+      "source": ""
+    },
+    {
+      "model": "H3: burn_diff + rating gap",
+      "n_holdout": 202316,
+      "accuracy": 0.5394481899602602,
+      "auc": 0.5533698223317373,
+      "source": ""
+    }
+  ],
+  "orthogonality": {
+    "burn_coefficient_alone": -3.2209769126248573,
+    "burn_coefficient_controlling_rating_gap": -3.189740143272896,
+    "rating_gap_coefficient": 0.0036561183060968457,
+    "pearson_r_burn_vs_rating_gap": -0.016631226047127,
+    "burn_coefficient_shift_pct": -0.9697917805472832
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "n_plies": 10,
+  "n_holdout": 202316,
+  "auc": 0.5407255123811777,
+  "positive_class": "White wins",
+  "at_threshold_0.5": {
+    "TP": 74562,
+    "FP": 65171,
+    "FN": 29674,
+    "TN": 32909,
+    "accuracy": 0.5312036615986871,
+    "precision": 0.5336033721454488,
+    "recall_TPR": 0.7153190836179439,
+    "FP_rate": 0.6644677814029364,
+    "F1": 0.611241592169497,
+    "predicted_White_pct": 69.0667075268392,
+    "actual_White_pct": 51.521382391901774
+  },
+  "best_F1_threshold": 0.3692522524155428,
+  "at_best_F1_threshold": {
+    "TP": 103946,
+    "FP": 97385,
+    "FN": 290,
+    "TN": 695,
+    "accuracy": 0.5172156428557306,
+    "precision": 0.516294063010664,
+    "recall_TPR": 0.9972178517978434,
+    "FP_rate": 0.9929139477977161,
+    "F1": 0.680348336044141,
+    "predicted_White_pct": 99.51313786354021,
+    "actual_White_pct": 51.521382391901774
+  },
+  "majority_baseline": {
+    "TP": 104236,
+    "FP": 98080,
+    "FN": 0,
+    "TN": 0,
+    "accuracy": 0.5152138239190178,
+    "precision": 0.5152138239190178,
+    "recall_TPR": 1.0,
+    "FP_rate": 1.0,
+    "F1": 0.6800542811660012,
+    "predicted_White_pct": 100.0,
+    "actual_White_pct": 51.521382391901774
+  },
+  "prediction_range": [
+    0.03262842444074968,
+    0.9896018782548044
+  ],
+  "h1_confusion_reference": {
+    "n_moves": 10,
+    "labels": [
+      "White (1)",
+      "Black (0)"
+    ],
+    "matrix": [
+      [
+        56041,
+        18289
+      ],
+      [
+        49589,
+        19508
+      ]
+    ],
+    "note": "rows = true class, cols = predicted class, order [White, Black]"
+  }
+}

@@ -1,0 +1,10 @@
+step,games_dropped,pct_of_1M
+draw_or_unfinished,38732,3.873
+unparseable_elo,0,0.0
+rating_gap_over_70,243712,24.371
+no_parseable_timecontrol,229,0.023
+zero_base_time,2006,0.201
+too_few_plies_with_clock,34065,3.406
+negative_think_time,1519,0.152
+blank_game_id,0,0.0
+KEPT,679737,67.974

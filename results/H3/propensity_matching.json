@@ -1,0 +1,41 @@
+{
+  "method": "propensity-score matching, nearest neighbour, caliper 0.01",
+  "covariates": [
+    "mean_elo",
+    "rating_gap"
+  ],
+  "note": "Only pre-treatment covariates are used. Game length and forfeit rate are consequences of the treatment and are deliberately excluded.",
+  "n_before": {
+    "180+0": 131886,
+    "180+2": 61625
+  },
+  "n_matched_pairs": 61602,
+  "balance_before": {
+    "mean_elo_180+0": 1710.3497717725916,
+    "mean_elo_180+2": 1623.6564543610548,
+    "abs_diff": 86.69331741153678
+  },
+  "balance_after": {
+    "mean_elo_180+0": 1623.836628680887,
+    "mean_elo_180+2": 1623.838211421707,
+    "abs_diff": 0.0015827408199129422
+  },
+  "spread_180+0_pp": -11.53276768278204,
+  "ci_180+0": [
+    -13.75635458915859,
+    -9.155620083800818
+  ],
+  "n_holdout_180+0": 18513,
+  "spread_180+2_pp": -7.468293361872286,
+  "ci_180+2": [
+    -9.659538001483556,
+    -5.304320755044917
+  ],
+  "n_holdout_180+2": 18453,
+  "shrinkage_pp": 4.0644743209097545,
+  "shrinkage_ci95_pp": [
+    0.687656543671412,
+    7.11366368021925
+  ],
+  "shrinkage_significant": true
+}

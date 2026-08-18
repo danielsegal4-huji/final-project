@@ -1,0 +1,64 @@
+{
+  "n_plies": 10,
+  "feature": "burn_diff_10",
+  "bootstrap_resamples": 2000,
+  "random_seed": 20260818,
+  "n_fit": 471535,
+  "n_holdout": 202316,
+  "by_speed": {
+    "Bullet": {
+      "n_holdout": 73954,
+      "quintile_edges_from_fit": [
+        -0.0333333333333333,
+        -0.0166666666666666,
+        0.0083333333333333,
+        0.0333333333333333
+      ],
+      "white_win_rate_overall": 0.5125212970224734,
+      "white_win_rate_q1": 0.5842108982966994,
+      "white_win_rate_q5": 0.4490560229837882,
+      "q5_minus_q1_pp": -13.515487531291114,
+      "ci95_pp": [
+        -14.594970780152636,
+        -12.454308579405026
+      ],
+      "crosses_zero": false
+    },
+    "Blitz": {
+      "n_holdout": 96576,
+      "quintile_edges_from_fit": [
+        -0.0277777777777777,
+        -0.0099999999999999,
+        0.0055555555555555,
+        0.0222222222222222
+      ],
+      "white_win_rate_overall": 0.517178180914513,
+      "white_win_rate_q1": 0.5630992196209588,
+      "white_win_rate_q5": 0.47213568708895814,
+      "q5_minus_q1_pp": -9.096353253200062,
+      "ci95_pp": [
+        -10.080793904179226,
+        -8.064230630862234
+      ],
+      "crosses_zero": false
+    },
+    "Rapid": {
+      "n_holdout": 31786,
+      "quintile_edges_from_fit": [
+        -0.025,
+        -0.0083333333333333,
+        0.0020833333333333,
+        0.0166666666666666
+      ],
+      "white_win_rate_overall": 0.5155099729440634,
+      "white_win_rate_q1": 0.5348383953223973,
+      "white_win_rate_q5": 0.4928917356663021,
+      "q5_minus_q1_pp": -4.194665965609517,
+      "ci95_pp": [
+        -6.011007192621489,
+        -2.35919427746399
+      ],
+      "crosses_zero": false
+    }
+  }
+}
