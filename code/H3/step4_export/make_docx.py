@@ -19,7 +19,8 @@ import sys
 from pathlib import Path
 
 from docx import Document
-from docx.shared import Inches, Pt
+from docx.enum.text import WD_LINE_SPACING
+from docx.shared import Cm, Inches, Pt
 
 ROOT = Path(__file__).resolve().parents[3]
 SRC = ROOT / "h3_writeup.md"
@@ -34,10 +35,10 @@ FIGURES = [
     ("h3_fig2_channel_decomposition.png",
      "Figure 2. Competing-risks decomposition: board outcomes in blues, flag outcomes in oranges. "
      "Termination is part of the outcome, never a conditioning variable.",
-     "**The reason is not the expected one.**"),
+     "**The reason is not the one we expected.**"),
     ("h3_fig3_clock_vs_moves.png",
      "Figure 3. The opening clock against H1's opening moves, on the same axes.",
-     "**The reason is not the expected one.**"),
+     "**The reason is not the one we expected.**"),
     ("h3_fig4_increment_experiment.png",
      "Figure 4. The increment comparison band by band, after propensity-score matching.",
      "**A prediction that could have failed.**"),
@@ -61,8 +62,51 @@ def add_runs(par, text: str) -> None:
             par.add_run(piece)
 
 
+# Word's "Narrow" preset: 1.27 cm on every side. Set here rather than applied by
+# hand in Word, so a regenerated file never reverts to the 2.54 cm default. The
+# six-page limit is on the whole group document, so the margins have to match
+# across all three sections -- H1 and H2 should use the same preset.
+NARROW_MARGIN_CM = 1.27
+
+
+def _tighten(doc) -> None:
+    """Strip the Word template's generous default spacing.
+
+    python-docx starts from Word's default template, which puts 10.08 pt after
+    every paragraph and sets line spacing to 1.08. On a section this size that
+    alone costs the better part of a page, so the layout is set explicitly here
+    rather than left to the template. Body text stays at 11 pt, which is normal
+    for a report; the saving comes from spacing, not from shrinking the type.
+    """
+    normal = doc.styles["Normal"]
+    normal.font.name = "Calibri"
+    normal.font.size = Pt(11)
+    pf = normal.paragraph_format
+    pf.space_before = Pt(0)
+    pf.space_after = Pt(4)
+    pf.line_spacing_rule = WD_LINE_SPACING.SINGLE
+
+    for name, before, after, size in [
+        ("Title", 0, 4, 18), ("Heading 1", 8, 3, 13), ("Heading 2", 6, 2, 11.5)
+    ]:
+        try:
+            st = doc.styles[name]
+        except KeyError:
+            continue
+        st.font.size = Pt(size)
+        st.paragraph_format.space_before = Pt(before)
+        st.paragraph_format.space_after = Pt(after)
+        st.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
+
+
 def build(with_images: bool, out: Path) -> None:
     doc = Document()
+    for section in doc.sections:
+        section.top_margin = Cm(NARROW_MARGIN_CM)
+        section.bottom_margin = Cm(NARROW_MARGIN_CM)
+        section.left_margin = Cm(NARROW_MARGIN_CM)
+        section.right_margin = Cm(NARROW_MARGIN_CM)
+    _tighten(doc)
     text = SRC.read_text(encoding="utf-8")
 
     # Collapse hard-wrapped lines into paragraphs; drop the internal draft note.
@@ -101,10 +145,15 @@ def build(with_images: bool, out: Path) -> None:
                         continue
                     p = FIGDIR / fn
                     if p.exists():
-                        doc.add_picture(str(p), width=Inches(6.2))
+                        doc.add_picture(str(p), width=Inches(7.2))
                         c = doc.add_paragraph()
                         r = c.add_run(cap); r.italic = True; r.font.size = Pt(8.5)
                         placed.add(i)
+    if with_images and len(placed) != len(FIGURES):
+        missing = [FIGURES[i][0] for i in range(len(FIGURES)) if i not in placed]
+        raise SystemExit(
+            "Figure anchors no longer match the writeup text, so these would have been "
+            f"dropped silently: {missing}. Update the anchors in FIGURES.")
     doc.save(out)
     n_img = len(placed) if with_images else 0
     words = sum(len(p.text.split()) for p in doc.paragraphs)

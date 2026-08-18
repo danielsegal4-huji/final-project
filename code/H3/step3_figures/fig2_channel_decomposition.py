@@ -37,7 +37,7 @@ for c in ["white_board", "black_board", "white_flag", "black_flag"]:
                       color=plot_style.CAT_COLORS[c])
 fig.subplots_adjust(right=0.72)
 fig.suptitle("Slow opening play loses on the clock, not on the board:\n"
-             "flag outcomes swing 4–16 pp, board outcomes never more than 2.8 pp",
+             "flag outcomes swing 4-16 pp, board outcomes never more than 2.8 pp",
              fontsize=12, y=1.10)
 fig.subplots_adjust(bottom=0.26)
 fig.text(0.5, -0.13, "Competing-risks decomposition on the holdout half. Termination is part of the OUTCOME, never a "

@@ -46,7 +46,7 @@ axes[0].annotate("even odds", (1.05, 50), xytext=(0, 5), textcoords="offset poin
                  fontsize=7.5, color=plot_style.BASELINE_GREY)
 fig.subplots_adjust(right=0.90)
 fig.suptitle("Spending more of your clock in the first five moves costs you the game, "
-             "in every rating band —\nand the faster the time control, the steeper the cost",
+             "in every rating band -\nand the faster the time control, the steeper the cost",
              fontsize=12, y=1.10)
 fig.text(0.5, -0.20, "Even-rated games (|Elo gap| ≤ 70), holdout half, n = 202,316. Quintile cut "
                      "points taken from the fit half.\nSource: Lichess public database, May 2026.",

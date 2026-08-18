@@ -51,7 +51,7 @@ fig.text(0.5, -0.13,
          f"Both arms share a 180s base time, so only the clock economy differs. Median shrinkage "
          f"{d['median_band_shrinkage_pp']:+.2f} pp. Pooled difference "
          f"{d['shrinkage_pp']:+.2f} pp, CI [{d['shrinkage_ci95_pp'][0]:+.2f}, "
-         f"{d['shrinkage_ci95_pp'][1]:+.2f}] — not significant.\nQuasi-experimental: players "
+         f"{d['shrinkage_ci95_pp'][1]:+.2f}] - not significant.\nQuasi-experimental: players "
          f"self-select into time controls, and the two arms differ by about 90 Elo.\n"
          f"Source: Lichess public database, May 2026.",
          ha="center", fontsize=7.5, color="#555555")
