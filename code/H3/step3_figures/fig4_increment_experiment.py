@@ -41,18 +41,25 @@ ax.annotate("180+0\nno increment", (x[-1], no_inc[-1]), xytext=(8, -2),
 ax.annotate("180+2\n2s increment", (x[-1], inc[-1]), xytext=(8, 2),
             textcoords="offset points", fontsize=8.5, color="#0072B2", va="center")
 ax.set_xticks(x); ax.set_xticklabels(bands, rotation=20)
-ax.set_ylabel("penalty for slow opening play (pp)")
+ax.set_ylabel("penalty for slow opening play\n(percentage points)")
 ax.set_xlabel("rating band")
 ax.set_xlim(-0.3, len(bands) - 0.3 + 1.0)
 ax.set_title("Giving the clock two seconds back per move softens the penalty in "
              f"{d['bands_with_positive_shrinkage']} of {d['bands_total']} rating bands",
              fontsize=11.5)
+# The caption must agree with the writeup, which leads on the propensity-matched
+# estimate rather than the raw pooled one.
+pm = json.loads((paths.RESULTS / "propensity_matching.json").read_text())
 fig.text(0.5, -0.13,
-         f"Both arms share a 180s base time, so only the clock economy differs. Median shrinkage "
-         f"{d['median_band_shrinkage_pp']:+.2f} pp. Pooled difference "
-         f"{d['shrinkage_pp']:+.2f} pp, CI [{d['shrinkage_ci95_pp'][0]:+.2f}, "
-         f"{d['shrinkage_ci95_pp'][1]:+.2f}] - not significant.\nQuasi-experimental: players "
-         f"self-select into time controls, and the two arms differ by about 90 Elo.\n"
+         f"Both arms share a 180s base time, so only the clock economy differs. Bands shown are "
+         f"unmatched; median shrinkage {d['median_band_shrinkage_pp']:+.2f} pp.\n"
+         f"Pooled and unmatched the difference is {d['shrinkage_pp']:+.2f} pp "
+         f"(CI [{d['shrinkage_ci95_pp'][0]:+.2f}, {d['shrinkage_ci95_pp'][1]:+.2f}], not "
+         f"significant), because the arms differ by about 87 Elo. After propensity-score matching "
+         f"balances them\n(87 Elo to 0.0 across {pm['n_matched_pairs']:,} pairs) the shrinkage is "
+         f"{pm['shrinkage_pp']:+.2f} pp, CI [{pm['shrinkage_ci95_pp'][0]:+.2f}, "
+         f"{pm['shrinkage_ci95_pp'][1]:+.2f}] - significant.\n"
+         f"Quasi-experimental throughout: players self-select into time controls. "
          f"Source: Lichess public database, May 2026.",
          ha="center", fontsize=7.5, color="#555555")
 fig.savefig(paths.FIGURES / "h3_fig4_increment_experiment.png")

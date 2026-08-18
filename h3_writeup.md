@@ -2,7 +2,7 @@
 
 ## Problem description
 
-H1 looked for a knee in the accuracy curve and found none: ten plies of moves buy only 0.85 points
+H1 looked for a knee in the accuracy curve and found none: ten plies of moves buy only 0.85 pp
 over the baseline, and the curve is still climbing at ply 60. Its conclusion was that the game is
 decided in the middlegame, not the opening.
 
@@ -21,7 +21,7 @@ because five seconds means nothing in a ten-minute game and almost everything in
 
 Three choices need justifying. The opening is **ten plies**, where H1 reports its own headline, which
 keeps the two comparable and is early enough that material imbalance is rare. Ratings must be within
-**70 points**, copying H1's window rather than tuning our own, so nobody can restate the result as
+**70 Elo**, copying H1's window rather than tuning our own, so nobody can restate the result as
 "the stronger player won". We analyse **Bullet, Blitz and Rapid** only, since Classical and
 UltraBullet are too thin to break down by rating as well. Models are unregularised logistic regressions.
 
@@ -54,18 +54,18 @@ discarded, and White's chance of winning is the sum of its two.
 ### Results
 
 **The clock predicts where the moves do not.** Comparing the fastest fifth of White openings with the
-slowest, White's win rate drops 13.52 points in Bullet, from 58.42% to 44.91% (CI [-14.59, -12.45]),
-9.10 points in Blitz (CI [-10.08, -8.06]) and 4.19 in Rapid (CI [-6.01, -2.36]). A single clock
+slowest, White's win rate drops 13.52 percentage points (pp) in Bullet, from 58.42% to 44.91% (CI [-14.59,
+-12.45]), 9.10 pp in Blitz (CI [-10.08, -8.06]) and 4.19 in Rapid (CI [-6.01, -2.36]). A single clock
 feature reaches 0.5312 accuracy and 0.5407 AUC, against 0.5152 for always guessing White, 0.5257 for
 the rating gap and 0.5267 for H1's move tokens. The margin is modest, but H1 needed 2,521 features
 where we use one, and the clock leads at every depth tested.
 
 **The reason is not the one we expected.** Across those same quintiles, White's chance of losing on
-time rises 15.24 points in Bullet, 9.04 in Blitz and 3.96 in Rapid, while its chance of winning at
-the board barely moves - at most 2.75 points, and in Blitz and Rapid indistinguishable from zero.
+time rises 15.24 pp in Bullet, 9.04 in Blitz and 3.96 in Rapid, while its chance of winning at
+the board barely moves - at most 2.75 pp, and in Blitz and Rapid indistinguishable from zero.
 Spending longer over the opening does not produce worse positions; in Bullet it produces slightly
 better ones, swamped by a 16-point rise in flag risk. The invalid analysis hides this: among Bullet
-games that ended normally, slow play appears to help by 5.12 points, nearly double the correct
+games that ended normally, slow play appears to help by 5.12 pp, nearly double the correct
 figure.
 
 **Two rival explanations fail when measured.** Not rating: `burn_diff` correlates with the rating gap
@@ -75,11 +75,11 @@ ten-ply sequences the penalty is as large as in the middle third (-14.73 against
 
 **A prediction that could have failed.** Games at 180+0 and 180+2 start with the same three minutes,
 so only the clock economy differs: a clock-management penalty must shrink when time is handed back,
-while a positional one would not move. Naively it falls from 9.56 to 7.53 points, but the two groups
+while a positional one would not move. Naively it falls from 9.56 to 7.53 pp, but the two groups
 differ by 87 Elo and that is not significant. Since players choose their time control, we matched on
 how likely each was to choose it - a logistic regression on both ratings, nearest neighbours within a
 0.01 caliper. Matching removes the rating gap entirely, 87 Elo to 0.0 across 61,602 pairs, and the
-shrinkage grows to 4.06 points, CI [+0.69, +7.11]. The prediction holds.
+shrinkage grows to 4.06 pp, CI [+0.69, +7.11]. The prediction holds.
 
 ### Visualization
 
