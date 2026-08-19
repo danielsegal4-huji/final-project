@@ -1,0 +1,31 @@
+{
+  "granularity": "ECO-3 code",
+  "even_elo_window": 70,
+  "rating_band_edges": [
+    1000,
+    1200,
+    1400,
+    1600,
+    1800,
+    2000,
+    2200,
+    2400
+  ],
+  "min_cell_np": 5,
+  "z_crit": 1.96,
+  "n_games_after_gap_filter": 667442,
+  "n_bands_with_tested_openings": 7,
+  "headline_test": {
+    "low_band": 0,
+    "high_band": 6,
+    "S_low": 0.10317,
+    "S_high": 0.07609,
+    "K_low": 126,
+    "K_high": 184,
+    "z_headline": 0.8104,
+    "p_headline": 0.417712
+  },
+  "pearson_r_band_mid_vs_S_b": -0.5448,
+  "band_table": "significance_by_band.csv",
+  "opening_detail_table": "opening_effects_eco3.csv"
+}

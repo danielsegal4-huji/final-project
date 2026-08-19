@@ -1,0 +1,31 @@
+{
+  "granularity": "6-ply move prefix",
+  "even_elo_window": 70,
+  "rating_band_edges": [
+    1000,
+    1200,
+    1400,
+    1600,
+    1800,
+    2000,
+    2200,
+    2400
+  ],
+  "min_cell_np": 5,
+  "z_crit": 1.96,
+  "n_games_after_gap_filter": 667442,
+  "n_bands_with_tested_openings": 7,
+  "headline_test": {
+    "low_band": 0,
+    "high_band": 6,
+    "S_low": 0.08824,
+    "S_high": 0.08075,
+    "K_low": 306,
+    "K_high": 161,
+    "z_headline": 0.2784,
+    "p_headline": 0.780693
+  },
+  "pearson_r_band_mid_vs_S_b": -0.5396,
+  "band_table": "prefix_significance_by_band.csv",
+  "opening_detail_table": "opening_effects_move_prefix6.csv"
+}
